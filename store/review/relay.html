@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><p id="s">loading…</p>
+<script>
+fetch('mokh-w-nos-demo.mp4').then(r=>r.blob()).then(b=>{
+  const f=new File([b],'mokh-w-nos-demo.mp4',{type:'video/mp4'});
+  if(window.opener){window.opener.postMessage({mokhFile:f},'*');document.getElementById('s').textContent='sent '+f.size;}
+  else document.getElementById('s').textContent='no opener '+f.size;
+}).catch(e=>document.getElementById('s').textContent='err '+e);
+</script>
